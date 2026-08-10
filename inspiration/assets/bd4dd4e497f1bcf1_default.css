@@ -1,0 +1,53 @@
+@font-face {
+  font-family: 'Bull Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("5fa38b102db464de_BullText-Regular.woff2") format('woff2'),
+    url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/BullText-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bull Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("ba02a4aa77b9b8fc_BullText-Medium.woff2") format('woff2'),
+    url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/BullText-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bull Text';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("e63d86a7409d1f53_BullText-Bold.woff2") format('woff2'),
+    url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/BullText-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bull';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("64b45426e0d6d84d_Bull-Bold.woff2") format('woff2'),
+    url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/Bull-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bull';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/Bull-Heavy1.woff2') format('woff2'),
+    url('https://rbds-static.redbull.com/@cosmos/foundation/latest/fonts/v5.002/Bull-Heavy1.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bull VF';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("369d7dc7cb4d321d_BullVAR.woff2") format('woff2-variations'),
+    url("369d7dc7cb4d321d_BullVAR.woff2") format('woff2');
+}
