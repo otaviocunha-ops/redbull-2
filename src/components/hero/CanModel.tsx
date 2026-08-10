@@ -33,12 +33,12 @@ import blueberryUrl from '../../assets/texturas/blueberry.jpg?url';
 useGLTF.preload(canModelUrl);
 
 const CAN_SCALE = 0.6;
-const BASE_SPIN_SPEED = 0.22;
+const BASE_SPIN_SPEED = 0;
 const BOOST_SPIN_MULTIPLIER = 5;
-/** Quase 1 volta — curta e bem rápida */
-const BOOST_EXTRA_TURNS = 0.85;
-/** Burst ~0.12s */
-const BOOST_BURST_SPEED = Math.PI * 2 * BOOST_EXTRA_TURNS * 8.5;
+/** Exactly 1 full 360° turn */
+const BOOST_EXTRA_TURNS = 1.0;
+/** Burst ~0.2s */
+const BOOST_BURST_SPEED = Math.PI * 2 * BOOST_EXTRA_TURNS * 5.0;
 /** Mantém 5x só no instante do burst */
 const BOOST_HOLD_MS = 140;
 
@@ -250,7 +250,7 @@ function StudioEnvironment() {
 	);
 }
 
-const FRONT_Y = Math.PI * 0.08;
+const FRONT_Y = -Math.PI * 0.37;
 
 function CanMesh({
 	spin,
@@ -360,11 +360,12 @@ function CanMesh({
 				}
 			}
 
-			if (dock > 0.35 && !spin.current.dragging) {
+			if (!spin.current.dragging && spin.current.burstRemaining <= 0) {
 				const twoPi = Math.PI * 2;
 				const turns = Math.round((spin.current.y - FRONT_Y) / twoPi);
 				const target = FRONT_Y + turns * twoPi;
-				spin.current.y += (target - spin.current.y) * Math.min(1, dock * 0.18);
+				const easeFactor = dock > 0.35 ? Math.min(1, dock * 0.18) : 0.15;
+				spin.current.y += (target - spin.current.y) * easeFactor;
 			}
 		}
 

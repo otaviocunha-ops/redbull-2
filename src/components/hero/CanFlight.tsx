@@ -7,6 +7,13 @@ import './CanFlight.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Zoom da câmera ortográfica do lineup final — mantenha igual a FlavorCanLineup.tsx */
+const FINALE_ZOOM = 95;
+/** Y (mundo) da lata no lineup final — mantenha igual a CAN_BASE_Y em FlavorCanLineup.tsx */
+const FINALE_CAN_WORLD_Y = -1.15;
+/** Escala da lata ao encaixar no lineup final (ajustada visualmente) */
+const FINALE_TARGET_SCALE = 0.34;
+
 export type CanFlightProps = {
 	labelUrl?: string;
 	labelUrls?: string[];
@@ -28,6 +35,27 @@ function readRect(el: Element | null): Rect | null {
 		height: r.height,
 		cx: r.left + r.width / 2,
 		cy: r.top + r.height / 2,
+	};
+}
+
+/**
+ * Posição alvo da lata do meio no lineup final (mesma matemática da câmera
+ * ortográfica: 1 unidade de mundo = FINALE_ZOOM px, centro do stage = x/y 0).
+ */
+function readFinaleTarget(): Rect | null {
+	const stage = document.querySelector('.finale-lineup');
+	if (!stage) return null;
+	const style = getComputedStyle(stage);
+	if (style.display === 'none' || style.visibility === 'hidden') return null;
+	const r = stage.getBoundingClientRect();
+	if (r.width < 2 || r.height < 2) return null;
+	return {
+		left: r.left,
+		top: r.top,
+		width: r.width,
+		height: r.height,
+		cx: r.left + r.width / 2,
+		cy: r.top + r.height / 2 - FINALE_CAN_WORLD_Y * FINALE_ZOOM,
 	};
 }
 
@@ -76,6 +104,8 @@ export default function CanFlight({
 	const baseSize = useRef({ w: 0, h: 0 });
 	/** Posição do card laranja congelada no início da perna B */
 	const spotFromRef = useRef<Rect | null>(null);
+	/** Posição do spotlight congelada no início da perna C (spotlight → lineup final) */
+	const finaleFromRef = useRef<Rect | null>(null);
 
 	useEffect(() => {
 		const layer = layerRef.current;
@@ -84,6 +114,7 @@ export default function CanFlight({
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let stDock: ScrollTrigger | null = null;
 		let stSpot: ScrollTrigger | null = null;
+		let stFinale: ScrollTrigger | null = null;
 		let scrollTicking = false;
 		let running = true;
 
@@ -96,25 +127,13 @@ export default function CanFlight({
 			}
 		};
 
-		const apply = (rawDock: number, rawSpot: number) => {
+		const apply = (rawDock: number, rawSpot: number, rawFinale: number) => {
 			measureBase();
 			const hero = readRect(visibleSlot('[data-can-slot="hero"]'));
 			const dock = readRect(visibleSlot('[data-can-slot="dock"]'));
 			const spotlight = readRect(visibleSlot('[data-can-slot="spotlight"]'));
+			const finale = readFinaleTarget();
 			const base = baseSize.current;
-
-			/*
-			 * Última dobra (Hyperspeed): some com a lata fixa pra não sobrepor
-			 * a estrada neon — o spotlight ainda reporta progress=1 depois do pin.
-			 */
-			const finale = document.getElementById('wiiings');
-			if (finale) {
-				const finaleTop = finale.getBoundingClientRect().top;
-				if (finaleTop < window.innerHeight * 0.72) {
-					layer.style.opacity = '0';
-					return;
-				}
-			}
 
 			if (!hero && !dock && !spotlight) {
 				layer.style.opacity = '0';
@@ -130,13 +149,15 @@ export default function CanFlight({
 				reducedMotion ? (p >= 0.5 ? 1 : 0) : easeInOutCubic(p);
 
 			/*
-			 * Duas pernas encadeadas:
-			 *   A) hero  → card laranja (Benefits/Ingredients)
-			 *   B) card  → spotlight do sabor (lata cresce e centraliza)
-			 * A perna B só assume quando começa de fato, então a lata fica
-			 * encaixada no card durante toda a dobra do meio.
+			 * Três pernas encadeadas:
+			 *   A) hero      → card laranja (Benefits/Ingredients)
+			 *   B) card      → spotlight do sabor (lata cresce e centraliza)
+			 *   C) spotlight → lata do meio no lineup final (Wiiings)
+			 * Cada perna só assume quando começa de fato, então a lata fica
+			 * encaixada na anterior durante toda a dobra do meio.
 			 */
-			const onSpotLeg = rawSpot > 0 && !!spotlight;
+			const onFinaleLeg = rawFinale > 0 && !!finale;
+			const onSpotLeg = !onFinaleLeg && rawSpot > 0 && !!spotlight;
 
 			/*
 			 * O card laranja desgruda e sobe embora enquanto o spotlight entra.
@@ -151,27 +172,53 @@ export default function CanFlight({
 				spotFromRef.current = null;
 			}
 
-			const from = onSpotLeg
-				? (spotFromRef.current ?? dock ?? hero!)
-				: (hero ?? dock ?? spotlight!);
+			/*
+			 * Mesma lógica da perna B: o spotlight desgruda (unpin) assim que a
+			 * perna C começa, então congelamos o ponto onde ele parou (centro da
+			 * viewport, onde o pin segurou a lata) pra ela deslizar limpo dali
+			 * até a lata do meio no lineup final.
+			 */
+			if (onFinaleLeg) {
+				if (!finaleFromRef.current && spotlight) {
+					finaleFromRef.current = { ...spotlight, cy: window.innerHeight / 2 };
+				}
+			} else {
+				finaleFromRef.current = null;
+			}
+
+			const from = onFinaleLeg
+				? (finaleFromRef.current ?? spotlight ?? dock ?? hero!)
+				: onSpotLeg
+					? (spotFromRef.current ?? dock ?? hero!)
+					: (hero ?? dock ?? spotlight!);
 			/*
 			 * Antes do spotlight grudar no topo, o centro dele ainda está abaixo
 			 * da tela — mirar nele faria a lata descer para só depois voltar.
 			 * Como a dobra existe justamente para centralizar a lata, o alvo
 			 * vertical é direto o meio da viewport (onde o sticky vai pará-la).
 			 */
-			const to = onSpotLeg
-				? { ...spotlight!, cy: window.innerHeight / 2 }
-				: (dock ?? hero!);
-			const t = ease(onSpotLeg ? rawSpot : rawDock);
+			const to = onFinaleLeg
+				? finale!
+				: onSpotLeg
+					? { ...spotlight!, cy: window.innerHeight / 2 }
+					: (dock ?? hero!);
+			/*
+			 * Perna C fica linear (sem easeInOutCubic): a seção final tem
+			 * exatamente 1 viewport de scroll, então o cubic comprimiria a
+			 * chegada num trecho curto do fim, sumindo a lata cedo demais.
+			 */
+			const t = onFinaleLeg ? rawFinale : ease(onSpotLeg ? rawSpot : rawDock);
 
 			// Trava a lata de frente assim que ela encaixa no card e mantém assim
-			dockProgressRef.current = onSpotLeg ? 1 : t;
+			dockProgressRef.current = onFinaleLeg || onSpotLeg ? 1 : t;
 
-			const scaleTo = Math.min(to.width / base.w, to.height / base.h);
-			const scaleFrom = onSpotLeg
-				? Math.min(from.width / base.w, from.height / base.h)
-				: 1;
+			const scaleTo = onFinaleLeg
+				? FINALE_TARGET_SCALE
+				: Math.min(to.width / base.w, to.height / base.h);
+			const scaleFrom =
+				onFinaleLeg || onSpotLeg
+					? Math.min(from.width / base.w, from.height / base.h)
+					: 1;
 			const scale = lerp(scaleFrom, scaleTo, t);
 			const cx = lerp(from.cx, to.cx, t);
 			const cy = lerp(from.cy, to.cy, t);
@@ -179,7 +226,14 @@ export default function CanFlight({
 			const x = cx - base.w / 2;
 			const y = cy - base.h / 2;
 
-			layer.style.opacity = '1';
+			/*
+			 * Assim que a lata encaixa no lineup, some suavemente — a lata "real"
+			 * do lineup (mesma posição/textura) já está lá por baixo pra assumir.
+			 */
+			const finaleFade = onFinaleLeg
+				? clamp(1 - Math.max(0, t - 0.88) / 0.12)
+				: 1;
+			layer.style.opacity = String(finaleFade);
 			layer.style.width = `${base.w}px`;
 			layer.style.height = `${base.h}px`;
 			// left/top fixos em 0 — movimento 100% via transform (GPU, 1:1 com o scroll)
@@ -191,18 +245,26 @@ export default function CanFlight({
 			 * No card laranja a lata fica SOB a máscara (z6) que corta a parte de
 			 * baixo; já no spotlight ela precisa ficar SOBRE o título do sabor.
 			 * No hero: abaixo das setas/UI (z45+) pra não roubar o clique do carrossel.
+			 * No lineup final: acima do Hyperspeed e da lata 3D real por baixo.
 			 */
-			const docked = !onSpotLeg && t > 0.88;
-			layer.style.zIndex = onSpotLeg && t > 0.12 ? '6' : docked ? '5' : '28';
+			const docked = !onSpotLeg && !onFinaleLeg && t > 0.88;
+			layer.style.zIndex = onFinaleLeg
+				? '4'
+				: onSpotLeg && t > 0.12
+					? '6'
+					: docked
+						? '5'
+						: '28';
 			layer.dataset.docked = docked ? 'true' : 'false';
-			layer.style.pointerEvents = !onSpotLeg && t < 0.12 ? 'auto' : 'none';
+			layer.style.pointerEvents =
+				!onSpotLeg && !onFinaleLeg && t < 0.12 ? 'auto' : 'none';
 		};
 
 		const syncFrame = () => {
 			scrollTicking = false;
 			if (!running) return;
 			// Progresso 1:1 com o scroll — sem damping/lag
-			apply(stDock?.progress ?? 0, stSpot?.progress ?? 0);
+			apply(stDock?.progress ?? 0, stSpot?.progress ?? 0, stFinale?.progress ?? 0);
 		};
 
 		const kick = () => {
@@ -214,17 +276,20 @@ export default function CanFlight({
 		const setupTrigger = () => {
 			stDock?.kill();
 			stSpot?.kill();
+			stFinale?.kill();
 			stDock = null;
 			stSpot = null;
+			stFinale = null;
 
 			const hero = document.querySelector('.hero');
 			const stage = document.querySelector('.product-stage');
 			const benefitsInner = document.querySelector('[data-benefits-inner]');
 			const spotlight = document.querySelector('.flavor-spotlight');
 			const spotlightInner = document.querySelector('[data-flavor-spotlight-inner]');
+			const finale = document.getElementById('wiiings');
 
 			if (!hero && !stage && !spotlight) {
-				apply(0, 0);
+				apply(0, 0, 0);
 				return;
 			}
 
@@ -251,6 +316,24 @@ export default function CanFlight({
 					trigger: spotlight,
 					start: 'top bottom',
 					endTrigger: spotlightInner ?? spotlight,
+					end: 'top top',
+					scrub: true,
+					invalidateOnRefresh: true,
+					onUpdate: kick,
+					onRefresh: kick,
+				});
+			}
+
+			/*
+			 * Perna C: spotlight → lata do meio no lineup final. #wiiings tem
+			 * exatamente 1 viewport de altura, então 'top top' é o instante em
+			 * que a seção cobre a tela inteira — o mesmo instante em que o
+			 * lineup (ancorado no rodapé dela) chega na posição final.
+			 */
+			if (finale) {
+				stFinale = ScrollTrigger.create({
+					trigger: finale,
+					start: 'top bottom',
 					end: 'top top',
 					scrub: true,
 					invalidateOnRefresh: true,
@@ -290,6 +373,7 @@ export default function CanFlight({
 			window.removeEventListener('resize', onResize);
 			stDock?.kill();
 			stSpot?.kill();
+			stFinale?.kill();
 		};
 	}, []);
 

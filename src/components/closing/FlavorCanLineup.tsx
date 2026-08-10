@@ -19,7 +19,7 @@ useGLTF.preload(canModelUrl);
 
 const CAN_SCALE = 0.95;
 const CAN_BASE_Y = -1.15;
-const FRONT_Y = Math.PI * 0.08;
+const FRONT_Y = -Math.PI * 0.37;
 const EDGE_PAD = 0.055;
 
 function prepareTexture(
