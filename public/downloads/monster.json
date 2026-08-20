@@ -1,0 +1,1781 @@
+{
+    "schema_version": "1.0.0",
+    "document_type": "high_fidelity_web_ui_reconstruction_specification",
+    "language": "pt-BR",
+    "source": {
+        "file_name": "646c79e4-8c00-4ade-a285-20498ed268cb.png",
+        "image_dimensions_px": {
+            "width": 1920,
+            "height": 1080
+        },
+        "aspect_ratio": "16:9",
+        "orientation": "landscape",
+        "reference_viewport": {
+            "width_px": 1920,
+            "height_px": 1080,
+            "device_pixel_ratio_assumed": 1
+        },
+        "page_type": "landing page / ecommerce hero",
+        "brand_visible_in_reference": "Monster",
+        "analysis_method": [
+            "inspeção visual",
+            "amostragem de cores da imagem",
+            "estimativa geométrica de bounding boxes",
+            "inferência de comportamento responsivo e interativo"
+        ],
+        "accuracy_notice": {
+            "exact": [
+                "dimensões gerais da imagem",
+                "textos visíveis",
+                "estrutura visual principal",
+                "cores amostradas diretamente em regiões representativas"
+            ],
+            "inferred": [
+                "famílias tipográficas",
+                "peso exato das fontes",
+                "valores de blur e sombra",
+                "animações",
+                "comportamento responsivo",
+                "partes do texto gigante ocultas atrás da lata"
+            ]
+        }
+    },
+    "visual_summary": {
+        "description": "Hero fullscreen para produto de bebida energética, com fundo verde-limão em gradiente, lata centralizada em primeiro plano, palavra MONSTER em escala monumental atrás do produto, navegação superior minimalista, descrição no canto inferior esquerdo, seletor vertical de volume no lado direito, setas de carrossel na base e indicador circular de rolagem no canto inferior direito.",
+        "composition": "centralizada e simétrica no produto, com conteúdos auxiliares distribuídos nas bordas",
+        "visual_style": [
+            "minimalista",
+            "editorial",
+            "ecommerce premium",
+            "alto contraste",
+            "tipografia oversized",
+            "produto em destaque",
+            "layout fullscreen"
+        ],
+        "primary_focal_point": "lata preta Monster Energy Zero Sugar centralizada",
+        "secondary_focal_point": "palavra MONSTER gigante atravessando horizontalmente o hero",
+        "tertiary_focal_points": [
+            "título Cheeky lime",
+            "seletor de volume",
+            "botão See More",
+            "indicador Scroll Down"
+        ]
+    },
+    "coordinate_system": {
+        "origin": "top-left",
+        "x_axis": "left-to-right",
+        "y_axis": "top-to-bottom",
+        "units": "pixels at 1920x1080 reference viewport",
+        "positioning_strategy": "hero relative; decorative and focal elements predominantly absolute",
+        "safe_area": {
+            "left_px": 82,
+            "right_px": 69,
+            "top_px": 36,
+            "bottom_px": 25
+        },
+        "scaling_rule": "Use clamp() and viewport-relative units while preserving the visual ratios of the 1920x1080 reference."
+    },
+    "design_tokens": {
+        "colors": {
+            "background_edge": {
+                "hex": "#A9CC5F",
+                "rgb": [
+                    169,
+                    204,
+                    95
+                ],
+                "usage": "cor predominante nas bordas do viewport"
+            },
+            "background_mid": {
+                "hex": "#B5D666",
+                "rgb": [
+                    181,
+                    214,
+                    102
+                ],
+                "usage": "área intermediária do gradiente"
+            },
+            "background_center_glow": {
+                "hex": "#C0DD6E",
+                "rgb": [
+                    192,
+                    221,
+                    110
+                ],
+                "usage": "clareamento elíptico central atrás do produto"
+            },
+            "primary_black": {
+                "hex": "#080905",
+                "rgb": [
+                    8,
+                    9,
+                    5
+                ],
+                "usage": "início escuro da palavra MONSTER"
+            },
+            "deep_olive": {
+                "hex": "#272A16",
+                "rgb": [
+                    39,
+                    42,
+                    22
+                ],
+                "usage": "transição escura no texto gigante"
+            },
+            "olive_text_transition": {
+                "hex": "#5E6637",
+                "rgb": [
+                    94,
+                    102,
+                    55
+                ],
+                "usage": "transição do texto gigante próxima ao centro"
+            },
+            "off_white": {
+                "hex": "#F2F5E4",
+                "rgb": [
+                    242,
+                    245,
+                    228
+                ],
+                "usage": "parte clara da palavra MONSTER"
+            },
+            "white": {
+                "hex": "#FFFFFF",
+                "rgb": [
+                    255,
+                    255,
+                    255
+                ],
+                "usage": "textos, ícones, botões e contornos"
+            },
+            "body_white": {
+                "hex": "#FFFFFF",
+                "opacity": 0.76,
+                "usage": "parágrafo descritivo"
+            },
+            "selector_inactive": {
+                "hex": "#687F41",
+                "rgb": [
+                    104,
+                    127,
+                    65
+                ],
+                "usage": "círculos de volume não selecionados"
+            },
+            "badge_red": {
+                "hex": "#FF0101",
+                "rgb": [
+                    255,
+                    1,
+                    1
+                ],
+                "usage": "badge numérico do carrinho"
+            },
+            "button_text": {
+                "hex": "#111111",
+                "usage": "texto do botão branco"
+            },
+            "product_green": {
+                "hex": "#A8D94F",
+                "usage": "aproximação do verde da identidade visual da lata"
+            }
+        },
+        "background": {
+            "type": "elliptical radial gradient",
+            "recommended_css": "radial-gradient(ellipse 58% 80% at 50% 53%, #C0DD6E 0%, #B5D666 46%, #A9CC5F 100%)",
+            "fallback": "#A9CC5F",
+            "notes": "O centro é mais claro; as laterais e os cantos são mais escuros e uniformes."
+        },
+        "typography": {
+            "body_font_candidates": [
+                {
+                    "family": "Poppins",
+                    "confidence": 0.62
+                },
+                {
+                    "family": "Nunito Sans",
+                    "confidence": 0.23
+                },
+                {
+                    "family": "Avenir Next",
+                    "confidence": 0.15
+                }
+            ],
+            "display_font_candidates": [
+                {
+                    "family": "Anton",
+                    "confidence": 0.34
+                },
+                {
+                    "family": "League Spartan",
+                    "confidence": 0.33
+                },
+                {
+                    "family": "Montserrat",
+                    "weight": 900,
+                    "confidence": 0.33
+                }
+            ],
+            "recommended_font_stack": {
+                "body": "\"Poppins\", \"Avenir Next\", Arial, sans-serif",
+                "display": "\"League Spartan\", \"Montserrat\", Arial Black, sans-serif"
+            },
+            "styles": {
+                "brand_logo_text": {
+                    "font_size_px": 28,
+                    "font_weight": 600,
+                    "line_height": 1,
+                    "letter_spacing_em": -0.025,
+                    "color": "#FFFFFF"
+                },
+                "navigation": {
+                    "font_size_px": 16,
+                    "font_weight": 400,
+                    "line_height": 1.2,
+                    "letter_spacing_em": -0.015,
+                    "color": "#FFFFFF"
+                },
+                "giant_word": {
+                    "font_size_px": 302,
+                    "font_weight": 900,
+                    "line_height": 0.78,
+                    "letter_spacing_em": -0.075,
+                    "text_transform": "uppercase",
+                    "color_strategy": "background-clip:text",
+                    "recommended_gradient": "linear-gradient(90deg, #080905 0%, #272A16 24%, #65703C 43%, #EAF0D8 61%, #FFFFFF 100%)"
+                },
+                "flavor_title": {
+                    "font_size_px": 44,
+                    "font_weight": 400,
+                    "line_height": 1.15,
+                    "letter_spacing_em": -0.025,
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "font_size_px": 18,
+                    "font_weight": 300,
+                    "line_height": 1.48,
+                    "letter_spacing_em": -0.012,
+                    "color": "rgba(255,255,255,0.76)"
+                },
+                "button": {
+                    "font_size_px": 16,
+                    "font_weight": 500,
+                    "line_height": 1,
+                    "letter_spacing_em": -0.01,
+                    "color": "#111111"
+                },
+                "volume_label": {
+                    "font_size_px": 16,
+                    "font_weight": 600,
+                    "line_height": 1.1,
+                    "text_align": "center"
+                },
+                "scroll_label": {
+                    "font_size_px": 16,
+                    "font_weight": 600,
+                    "line_height": 1.3,
+                    "text_align": "center",
+                    "color": "#FFFFFF"
+                }
+            }
+        },
+        "spacing": {
+            "page_horizontal_reference_px": 84,
+            "header_top_reference_px": 43,
+            "nav_gap_px": 100,
+            "content_vertical_gap_title_to_description_px": 25,
+            "content_vertical_gap_description_to_button_px": 36,
+            "volume_gap_px": 16,
+            "carousel_arrow_gap_px": 14
+        },
+        "radii": {
+            "button": "9999px",
+            "circle": "50%",
+            "badge": "50%"
+        },
+        "borders": {
+            "white_thin": "1.5px solid rgba(255,255,255,0.95)",
+            "focus": "2px solid #FFFFFF",
+            "focus_offset_px": 4
+        },
+        "shadows": {
+            "product": "0 24px 28px rgba(49,66,20,0.22), 0 8px 12px rgba(0,0,0,0.12)",
+            "button_hover": "0 10px 24px rgba(45,58,19,0.20)",
+            "badge": "0 2px 4px rgba(0,0,0,0.16)"
+        },
+        "z_index": {
+            "background": 0,
+            "giant_word": 10,
+            "content": 20,
+            "product": 30,
+            "header": 40,
+            "controls": 45,
+            "badge": 50
+        }
+    },
+    "assets": [
+        {
+            "id": "product_can",
+            "type": "transparent raster image or optimized WebP/AVIF",
+            "description": "Lata preta alta de Monster Energy Zero Sugar com detalhes verde-limão, vista frontal e leve perspectiva superior.",
+            "recommended_source": "recortar a lata da referência ou utilizar um asset oficial/licenciado com fundo transparente",
+            "required_properties": {
+                "transparent_background": true,
+                "tight_crop": true,
+                "minimum_resolution_px": {
+                    "width": 700,
+                    "height": 1600
+                },
+                "object_fit": "contain",
+                "object_position": "center center"
+            },
+            "reference_bbox": {
+                "px": {
+                    "x": 806,
+                    "y": 158,
+                    "width": 305,
+                    "height": 770,
+                    "right": 1111,
+                    "bottom": 928
+                },
+                "percent": {
+                    "x": 41.9792,
+                    "y": 14.6296,
+                    "width": 15.8854,
+                    "height": 71.2963
+                }
+            },
+            "visual_notes": [
+                "a parte superior da lata aparece em perspectiva",
+                "o corpo é quase inteiramente preto",
+                "o logotipo verde ocupa a região central",
+                "a base metálica é prateada",
+                "existe uma sombra suave abaixo da lata"
+            ]
+        },
+        {
+            "id": "user_icon",
+            "type": "outline SVG icon",
+            "recommended_library": "Lucide React",
+            "recommended_icon": "CircleUserRound",
+            "stroke_width": 2.25,
+            "color": "#FFFFFF",
+            "reference_bbox": {
+                "px": {
+                    "x": 1740,
+                    "y": 49,
+                    "width": 31,
+                    "height": 32,
+                    "right": 1771,
+                    "bottom": 81
+                },
+                "percent": {
+                    "x": 90.625,
+                    "y": 4.537,
+                    "width": 1.6146,
+                    "height": 2.963
+                }
+            }
+        },
+        {
+            "id": "shopping_bag_icon",
+            "type": "outline SVG icon",
+            "recommended_library": "Lucide React",
+            "recommended_icon": "ShoppingBag",
+            "stroke_width": 2.25,
+            "color": "#FFFFFF",
+            "reference_bbox": {
+                "px": {
+                    "x": 1807,
+                    "y": 48,
+                    "width": 30,
+                    "height": 33,
+                    "right": 1837,
+                    "bottom": 81
+                },
+                "percent": {
+                    "x": 94.1146,
+                    "y": 4.4444,
+                    "width": 1.5625,
+                    "height": 3.0556
+                }
+            }
+        },
+        {
+            "id": "carousel_left_icon",
+            "type": "chevron SVG",
+            "recommended_library": "Lucide React",
+            "recommended_icon": "ChevronLeft",
+            "stroke_width": 2,
+            "color": "#FFFFFF"
+        },
+        {
+            "id": "carousel_right_icon",
+            "type": "chevron SVG",
+            "recommended_library": "Lucide React",
+            "recommended_icon": "ChevronRight",
+            "stroke_width": 2,
+            "color": "#FFFFFF"
+        }
+    ],
+    "page_layout": {
+        "root": {
+            "element": "main",
+            "id": "monster-product-hero",
+            "display": "block",
+            "position": "relative",
+            "width": "100vw",
+            "height": "100svh",
+            "min_height_px": 720,
+            "overflow": "hidden",
+            "isolation": "isolate",
+            "background_token": "design_tokens.background",
+            "reference_bbox": {
+                "px": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 1920,
+                    "height": 1080,
+                    "right": 1920,
+                    "bottom": 1080
+                },
+                "percent": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 100.0,
+                    "height": 100.0
+                }
+            }
+        },
+        "alignment_guides": {
+            "vertical_center_x_px": 960,
+            "product_center_x_px": 958.5,
+            "giant_word_visual_center_y_px": 459,
+            "header_baseline_y_px": 64,
+            "lower_controls_center_y_px": 1010
+        },
+        "layers_back_to_front": [
+            "background gradient",
+            "giant MONSTER word",
+            "lower-left copy",
+            "central product",
+            "header",
+            "volume selector",
+            "carousel controls",
+            "scroll control"
+        ]
+    },
+    "components": [
+        {
+            "id": "header",
+            "semantic_element": "header",
+            "position": "absolute",
+            "reference_bbox": {
+                "px": {
+                    "x": 83,
+                    "y": 36,
+                    "width": 1754,
+                    "height": 58,
+                    "right": 1837,
+                    "bottom": 94
+                },
+                "percent": {
+                    "x": 4.3229,
+                    "y": 3.3333,
+                    "width": 91.3542,
+                    "height": 5.3704
+                }
+            },
+            "css": {
+                "top": "clamp(28px, 4.2vh, 45px)",
+                "left": "clamp(28px, 4.4vw, 84px)",
+                "right": "clamp(28px, 4.4vw, 84px)",
+                "height": "48px",
+                "display": "grid",
+                "grid_template_columns": "1fr auto 1fr",
+                "align_items": "center",
+                "z_index": 40
+            },
+            "children": [
+                {
+                    "id": "brand",
+                    "semantic_element": "a",
+                    "text": "Monster",
+                    "href": "/",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 96,
+                            "y": 48,
+                            "width": 119,
+                            "height": 29,
+                            "right": 215,
+                            "bottom": 77
+                        },
+                        "percent": {
+                            "x": 5.0,
+                            "y": 4.4444,
+                            "width": 6.1979,
+                            "height": 2.6852
+                        }
+                    },
+                    "alignment": "left",
+                    "style_token": "typography.styles.brand_logo_text"
+                },
+                {
+                    "id": "primary_navigation",
+                    "semantic_element": "nav",
+                    "aria_label": "Primary navigation",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 628,
+                            "y": 48,
+                            "width": 670,
+                            "height": 30,
+                            "right": 1298,
+                            "bottom": 78
+                        },
+                        "percent": {
+                            "x": 32.7083,
+                            "y": 4.4444,
+                            "width": 34.8958,
+                            "height": 2.7778
+                        }
+                    },
+                    "css": {
+                        "display": "flex",
+                        "align_items": "center",
+                        "justify_content": "center",
+                        "gap": "clamp(42px, 5.2vw, 100px)"
+                    },
+                    "items": [
+                        {
+                            "label": "Flavour",
+                            "href": "#flavour",
+                            "active": true
+                        },
+                        {
+                            "label": "Drinks",
+                            "href": "#drinks",
+                            "active": false
+                        },
+                        {
+                            "label": "Fruit",
+                            "href": "#fruit",
+                            "active": false
+                        },
+                        {
+                            "label": "About",
+                            "href": "#about",
+                            "active": false
+                        },
+                        {
+                            "label": "Contact",
+                            "href": "#contact",
+                            "active": false
+                        }
+                    ],
+                    "item_style": {
+                        "padding": "8px 0",
+                        "color": "#FFFFFF",
+                        "text_decoration": "none",
+                        "opacity_default": 0.94,
+                        "opacity_hover": 1,
+                        "active_indicator": "none visible in reference"
+                    }
+                },
+                {
+                    "id": "header_actions",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 1739,
+                            "y": 36,
+                            "width": 113,
+                            "height": 51,
+                            "right": 1852,
+                            "bottom": 87
+                        },
+                        "percent": {
+                            "x": 90.5729,
+                            "y": 3.3333,
+                            "width": 5.8854,
+                            "height": 4.7222
+                        }
+                    },
+                    "css": {
+                        "display": "flex",
+                        "justify_self": "end",
+                        "align_items": "center",
+                        "gap": "23px"
+                    },
+                    "actions": [
+                        {
+                            "id": "account_button",
+                            "aria_label": "Open account",
+                            "size_px": 40,
+                            "icon_asset": "user_icon",
+                            "visual_bbox": {
+                                "px": {
+                                    "x": 1740,
+                                    "y": 49,
+                                    "width": 31,
+                                    "height": 32,
+                                    "right": 1771,
+                                    "bottom": 81
+                                },
+                                "percent": {
+                                    "x": 90.625,
+                                    "y": 4.537,
+                                    "width": 1.6146,
+                                    "height": 2.963
+                                }
+                            }
+                        },
+                        {
+                            "id": "cart_button",
+                            "aria_label": "Open shopping bag, 2 items",
+                            "size_px": 40,
+                            "icon_asset": "shopping_bag_icon",
+                            "visual_bbox": {
+                                "px": {
+                                    "x": 1807,
+                                    "y": 48,
+                                    "width": 30,
+                                    "height": 33,
+                                    "right": 1837,
+                                    "bottom": 81
+                                },
+                                "percent": {
+                                    "x": 94.1146,
+                                    "y": 4.4444,
+                                    "width": 1.5625,
+                                    "height": 3.0556
+                                }
+                            },
+                            "badge": {
+                                "text": "2",
+                                "reference_bbox": {
+                                    "px": {
+                                        "x": 1828,
+                                        "y": 37,
+                                        "width": 24,
+                                        "height": 24,
+                                        "right": 1852,
+                                        "bottom": 61
+                                    },
+                                    "percent": {
+                                        "x": 95.2083,
+                                        "y": 3.4259,
+                                        "width": 1.25,
+                                        "height": 2.2222
+                                    }
+                                },
+                                "diameter_px": 24,
+                                "background": "#FF0101",
+                                "color": "#FFFFFF",
+                                "font_size_px": 14,
+                                "font_weight": 700,
+                                "display": "grid",
+                                "place_items": "center",
+                                "position": {
+                                    "top_px_relative_to_button": -8,
+                                    "right_px_relative_to_button": -9
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "giant_background_word",
+            "semantic_element": "div",
+            "aria_hidden": true,
+            "text": "MONSTER",
+            "reference_bbox": {
+                "px": {
+                    "x": 84,
+                    "y": 328,
+                    "width": 1695,
+                    "height": 262,
+                    "right": 1779,
+                    "bottom": 590
+                },
+                "percent": {
+                    "x": 4.375,
+                    "y": 30.3704,
+                    "width": 88.2812,
+                    "height": 24.2593
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "left": "clamp(24px, 4.35vw, 84px)",
+                "right": "clamp(24px, 7.35vw, 141px)",
+                "top": "30.3%",
+                "display": "flex",
+                "align_items": "center",
+                "white_space": "nowrap",
+                "font_size": "clamp(150px, 15.73vw, 302px)",
+                "font_weight": 900,
+                "line_height": 0.78,
+                "letter_spacing": "-0.075em",
+                "font_family": "\"League Spartan\", \"Montserrat\", Arial Black, sans-serif",
+                "background": "linear-gradient(90deg, #080905 0%, #272A16 24%, #65703C 43%, #EAF0D8 61%, #FFFFFF 100%)",
+                "background_clip": "text",
+                "webkit_background_clip": "text",
+                "color": "transparent",
+                "z_index": 10,
+                "pointer_events": "none",
+                "user_select": "none"
+            },
+            "visible_letter_geometry_estimate": {
+                "M": {
+                    "px": {
+                        "x": 84,
+                        "y": 334,
+                        "width": 272,
+                        "height": 250,
+                        "right": 356,
+                        "bottom": 584
+                    },
+                    "percent": {
+                        "x": 4.375,
+                        "y": 30.9259,
+                        "width": 14.1667,
+                        "height": 23.1481
+                    }
+                },
+                "O": {
+                    "px": {
+                        "x": 376,
+                        "y": 328,
+                        "width": 234,
+                        "height": 262,
+                        "right": 610,
+                        "bottom": 590
+                    },
+                    "percent": {
+                        "x": 19.5833,
+                        "y": 30.3704,
+                        "width": 12.1875,
+                        "height": 24.2593
+                    }
+                },
+                "N": {
+                    "px": {
+                        "x": 628,
+                        "y": 334,
+                        "width": 236,
+                        "height": 250,
+                        "right": 864,
+                        "bottom": 584
+                    },
+                    "percent": {
+                        "x": 32.7083,
+                        "y": 30.9259,
+                        "width": 12.2917,
+                        "height": 23.1481
+                    }
+                },
+                "S": {
+                    "status": "mostly hidden by product",
+                    "estimated_bbox": {
+                        "px": {
+                            "x": 846,
+                            "y": 328,
+                            "width": 235,
+                            "height": 262,
+                            "right": 1081,
+                            "bottom": 590
+                        },
+                        "percent": {
+                            "x": 44.0625,
+                            "y": 30.3704,
+                            "width": 12.2396,
+                            "height": 24.2593
+                        }
+                    }
+                },
+                "T": {
+                    "px": {
+                        "x": 1098,
+                        "y": 334,
+                        "width": 218,
+                        "height": 250,
+                        "right": 1316,
+                        "bottom": 584
+                    },
+                    "percent": {
+                        "x": 57.1875,
+                        "y": 30.9259,
+                        "width": 11.3542,
+                        "height": 23.1481
+                    }
+                },
+                "E": {
+                    "px": {
+                        "x": 1320,
+                        "y": 334,
+                        "width": 212,
+                        "height": 250,
+                        "right": 1532,
+                        "bottom": 584
+                    },
+                    "percent": {
+                        "x": 68.75,
+                        "y": 30.9259,
+                        "width": 11.0417,
+                        "height": 23.1481
+                    }
+                },
+                "R": {
+                    "px": {
+                        "x": 1534,
+                        "y": 328,
+                        "width": 245,
+                        "height": 256,
+                        "right": 1779,
+                        "bottom": 584
+                    },
+                    "percent": {
+                        "x": 79.8958,
+                        "y": 30.3704,
+                        "width": 12.7604,
+                        "height": 23.7037
+                    }
+                }
+            },
+            "implementation_notes": [
+                "A lata deve ficar acima do texto e esconder principalmente a letra S e partes adjacentes.",
+                "Não use text-shadow forte.",
+                "A palavra deve quase tocar as margens laterais sem ser cortada no desktop.",
+                "A transição escuro-claro deve ocorrer atrás da lata, para ocultar a mudança mais abrupta."
+            ]
+        },
+        {
+            "id": "product_visual",
+            "semantic_element": "figure",
+            "reference_bbox": {
+                "px": {
+                    "x": 806,
+                    "y": 158,
+                    "width": 305,
+                    "height": 770,
+                    "right": 1111,
+                    "bottom": 928
+                },
+                "percent": {
+                    "x": 41.9792,
+                    "y": 14.6296,
+                    "width": 15.8854,
+                    "height": 71.2963
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "left": "50%",
+                "top": "14.6%",
+                "transform": "translateX(-50%)",
+                "width": "clamp(230px, 15.9vw, 305px)",
+                "height": "71.3%",
+                "margin": 0,
+                "z_index": 30,
+                "pointer_events": "none"
+            },
+            "image": {
+                "asset_id": "product_can",
+                "alt": "Black Monster Energy Zero Sugar can with lime-green graphics",
+                "width": "100%",
+                "height": "100%",
+                "object_fit": "contain",
+                "object_position": "center center",
+                "filter": "drop-shadow(0 22px 16px rgba(55,72,24,0.20))"
+            },
+            "anchor_points": {
+                "center_x_px": 958.5,
+                "top_px": 158,
+                "bottom_px": 928,
+                "base_center_px": {
+                    "x": 958.5,
+                    "y": 924
+                }
+            }
+        },
+        {
+            "id": "flavor_content",
+            "semantic_element": "section",
+            "reference_bbox": {
+                "px": {
+                    "x": 83,
+                    "y": 729,
+                    "width": 458,
+                    "height": 245,
+                    "right": 541,
+                    "bottom": 974
+                },
+                "percent": {
+                    "x": 4.3229,
+                    "y": 67.5,
+                    "width": 23.8542,
+                    "height": 22.6852
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "left": "clamp(28px, 4.32vw, 83px)",
+                "bottom": "clamp(70px, 9.8vh, 106px)",
+                "width": "min(458px, 36vw)",
+                "z_index": 20
+            },
+            "children": [
+                {
+                    "id": "flavor_heading",
+                    "semantic_element": "h1",
+                    "text": "Cheeky lime",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 83,
+                            "y": 731,
+                            "width": 284,
+                            "height": 53,
+                            "right": 367,
+                            "bottom": 784
+                        },
+                        "percent": {
+                            "x": 4.3229,
+                            "y": 67.6852,
+                            "width": 14.7917,
+                            "height": 4.9074
+                        }
+                    },
+                    "style_token": "typography.styles.flavor_title",
+                    "css": {
+                        "margin": 0
+                    }
+                },
+                {
+                    "id": "flavor_description",
+                    "semantic_element": "p",
+                    "text": "Discover a world of vibrant flavors with our premium juice selection. At Fresh & Juicy, we believe in the power of nature's finest ingredients to bring you",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 83,
+                            "y": 807,
+                            "width": 455,
+                            "height": 77,
+                            "right": 538,
+                            "bottom": 884
+                        },
+                        "percent": {
+                            "x": 4.3229,
+                            "y": 74.7222,
+                            "width": 23.6979,
+                            "height": 7.1296
+                        }
+                    },
+                    "line_breaks_in_reference": [
+                        "Discover a world of vibrant flavors with our premium",
+                        "juice selection. At Fresh & Juicy, we believe in the",
+                        "power of nature's finest ingredients to bring you"
+                    ],
+                    "style_token": "typography.styles.description",
+                    "css": {
+                        "margin": "25px 0 0",
+                        "max_width": "455px"
+                    }
+                },
+                {
+                    "id": "see_more_button",
+                    "semantic_element": "a",
+                    "role": "button",
+                    "href": "#product-details",
+                    "text": "See More",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 82,
+                            "y": 918,
+                            "width": 143,
+                            "height": 51,
+                            "right": 225,
+                            "bottom": 969
+                        },
+                        "percent": {
+                            "x": 4.2708,
+                            "y": 85.0,
+                            "width": 7.4479,
+                            "height": 4.7222
+                        }
+                    },
+                    "css": {
+                        "margin_top": "36px",
+                        "width": "143px",
+                        "height": "51px",
+                        "display": "inline-flex",
+                        "align_items": "center",
+                        "justify_content": "center",
+                        "background": "#FFFFFF",
+                        "color": "#111111",
+                        "border": "none",
+                        "border_radius": "9999px",
+                        "text_decoration": "none",
+                        "transition": "transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease"
+                    },
+                    "states": {
+                        "hover": {
+                            "transform": "translateY(-2px)",
+                            "box_shadow": "0 10px 24px rgba(45,58,19,0.20)"
+                        },
+                        "active": {
+                            "transform": "translateY(0) scale(0.98)"
+                        },
+                        "focus_visible": {
+                            "outline": "2px solid #FFFFFF",
+                            "outline_offset": "4px"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "volume_selector",
+            "semantic_element": "div",
+            "role": "radiogroup",
+            "aria_label": "Select can volume",
+            "reference_bbox": {
+                "px": {
+                    "x": 1781,
+                    "y": 341,
+                    "width": 72,
+                    "height": 251,
+                    "right": 1853,
+                    "bottom": 592
+                },
+                "percent": {
+                    "x": 92.7604,
+                    "y": 31.5741,
+                    "width": 3.75,
+                    "height": 23.2407
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "right": "clamp(38px, 3.5vw, 67px)",
+                "top": "31.6%",
+                "display": "flex",
+                "flex_direction": "column",
+                "gap": "16px",
+                "z_index": 45
+            },
+            "options": [
+                {
+                    "value_ml": 500,
+                    "label_lines": [
+                        "500",
+                        "ML"
+                    ],
+                    "selected": true,
+                    "reference_bbox": {
+                        "px": {
+                            "x": 1781,
+                            "y": 341,
+                            "width": 72,
+                            "height": 72,
+                            "right": 1853,
+                            "bottom": 413
+                        },
+                        "percent": {
+                            "x": 92.7604,
+                            "y": 31.5741,
+                            "width": 3.75,
+                            "height": 6.6667
+                        }
+                    },
+                    "style": {
+                        "width_px": 72,
+                        "height_px": 72,
+                        "border_radius": "50%",
+                        "background": "#FFFFFF",
+                        "color": "#111111",
+                        "border": "none"
+                    }
+                },
+                {
+                    "value_ml": 100,
+                    "label_lines": [
+                        "100",
+                        "ML"
+                    ],
+                    "selected": false,
+                    "reference_bbox": {
+                        "px": {
+                            "x": 1781,
+                            "y": 429,
+                            "width": 72,
+                            "height": 72,
+                            "right": 1853,
+                            "bottom": 501
+                        },
+                        "percent": {
+                            "x": 92.7604,
+                            "y": 39.7222,
+                            "width": 3.75,
+                            "height": 6.6667
+                        }
+                    },
+                    "style": {
+                        "width_px": 72,
+                        "height_px": 72,
+                        "border_radius": "50%",
+                        "background": "#687F41",
+                        "color": "#FFFFFF",
+                        "border": "none"
+                    }
+                },
+                {
+                    "value_ml": 125,
+                    "label_lines": [
+                        "125",
+                        "ML"
+                    ],
+                    "selected": false,
+                    "reference_bbox": {
+                        "px": {
+                            "x": 1781,
+                            "y": 517,
+                            "width": 72,
+                            "height": 72,
+                            "right": 1853,
+                            "bottom": 589
+                        },
+                        "percent": {
+                            "x": 92.7604,
+                            "y": 47.8704,
+                            "width": 3.75,
+                            "height": 6.6667
+                        }
+                    },
+                    "style": {
+                        "width_px": 72,
+                        "height_px": 72,
+                        "border_radius": "50%",
+                        "background": "#677E40",
+                        "color": "#FFFFFF",
+                        "border": "none"
+                    }
+                }
+            ],
+            "interaction": {
+                "type": "single selection",
+                "keyboard": [
+                    "ArrowUp and ArrowDown move selection",
+                    "Space or Enter activates focused option"
+                ],
+                "transition": "background-color 180ms ease, color 180ms ease, transform 180ms ease",
+                "hover_transform": "scale(1.06)"
+            }
+        },
+        {
+            "id": "carousel_controls",
+            "semantic_element": "div",
+            "reference_bbox": {
+                "px": {
+                    "x": 899,
+                    "y": 982,
+                    "width": 121,
+                    "height": 56,
+                    "right": 1020,
+                    "bottom": 1038
+                },
+                "percent": {
+                    "x": 46.8229,
+                    "y": 90.9259,
+                    "width": 6.3021,
+                    "height": 5.1852
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "left": "50%",
+                "bottom": "42px",
+                "transform": "translateX(-50%)",
+                "display": "flex",
+                "gap": "14px",
+                "z_index": 45
+            },
+            "buttons": [
+                {
+                    "id": "previous_product",
+                    "aria_label": "Previous product",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 899,
+                            "y": 982,
+                            "width": 54,
+                            "height": 54,
+                            "right": 953,
+                            "bottom": 1036
+                        },
+                        "percent": {
+                            "x": 46.8229,
+                            "y": 90.9259,
+                            "width": 2.8125,
+                            "height": 5.0
+                        }
+                    },
+                    "icon": "ChevronLeft",
+                    "style": {
+                        "width_px": 54,
+                        "height_px": 54,
+                        "border_radius": "50%",
+                        "border": "1.5px solid rgba(255,255,255,0.95)",
+                        "background": "transparent",
+                        "color": "#FFFFFF"
+                    }
+                },
+                {
+                    "id": "next_product",
+                    "aria_label": "Next product",
+                    "reference_bbox": {
+                        "px": {
+                            "x": 966,
+                            "y": 982,
+                            "width": 54,
+                            "height": 54,
+                            "right": 1020,
+                            "bottom": 1036
+                        },
+                        "percent": {
+                            "x": 50.3125,
+                            "y": 90.9259,
+                            "width": 2.8125,
+                            "height": 5.0
+                        }
+                    },
+                    "icon": "ChevronRight",
+                    "style": {
+                        "width_px": 54,
+                        "height_px": 54,
+                        "border_radius": "50%",
+                        "border": "1.5px solid rgba(255,255,255,0.95)",
+                        "background": "transparent",
+                        "color": "#FFFFFF"
+                    }
+                }
+            ],
+            "states": {
+                "hover": {
+                    "background": "rgba(255,255,255,0.14)",
+                    "transform": "scale(1.04)"
+                },
+                "active": {
+                    "transform": "scale(0.96)"
+                }
+            }
+        },
+        {
+            "id": "scroll_down_control",
+            "semantic_element": "a",
+            "href": "#next-section",
+            "aria_label": "Scroll down",
+            "reference_bbox": {
+                "px": {
+                    "x": 1764,
+                    "y": 953,
+                    "width": 107,
+                    "height": 107,
+                    "right": 1871,
+                    "bottom": 1060
+                },
+                "percent": {
+                    "x": 91.875,
+                    "y": 88.2407,
+                    "width": 5.5729,
+                    "height": 9.9074
+                }
+            },
+            "position": "absolute",
+            "css": {
+                "right": "49px",
+                "bottom": "20px",
+                "width": "107px",
+                "height": "107px",
+                "border_radius": "50%",
+                "border": "1.5px solid rgba(255,255,255,0.95)",
+                "display": "grid",
+                "place_items": "center",
+                "color": "#FFFFFF",
+                "text_decoration": "none",
+                "z_index": 45
+            },
+            "text_lines": [
+                "Scroll",
+                "Down"
+            ],
+            "text_style": {
+                "font_size_px": 16,
+                "font_weight": 600,
+                "line_height": 1.3,
+                "transform": "rotate(2deg)"
+            },
+            "motion": {
+                "recommended_animation": "subtle vertical float",
+                "keyframes": {
+                    "0%": "translateY(0)",
+                    "50%": "translateY(5px)",
+                    "100%": "translateY(0)"
+                },
+                "duration_ms": 1800,
+                "timing_function": "ease-in-out",
+                "iteration_count": "infinite",
+                "respect_prefers_reduced_motion": true
+            }
+        }
+    ],
+    "interaction_model": {
+        "navigation": {
+            "desktop": "horizontal links in the center of the header",
+            "mobile": "collapse into a menu button or horizontal drawer"
+        },
+        "product_carousel": {
+            "state_fields": [
+                "activeProductIndex",
+                "activeVolumeMl",
+                "isTransitioning"
+            ],
+            "previous_action": "decrement active product index with wrap-around",
+            "next_action": "increment active product index with wrap-around",
+            "volume_action": "update active volume and optionally change the product asset",
+            "transition_sequence": [
+                "fade and translate the current can by 16 to 24 pixels",
+                "crossfade the background color if each flavor has a different theme",
+                "crossfade flavor title and paragraph",
+                "animate the new can into the center",
+                "update selected volume circle"
+            ]
+        },
+        "scroll_action": {
+            "behavior": "smooth scroll to next page section",
+            "recommended_js": "document.querySelector('#next-section')?.scrollIntoView({ behavior: 'smooth' })"
+        }
+    },
+    "motion_specification": {
+        "initial_load": [
+            {
+                "target": "giant_background_word",
+                "from": {
+                    "opacity": 0,
+                    "transform": "translateY(24px)"
+                },
+                "to": {
+                    "opacity": 1,
+                    "transform": "translateY(0)"
+                },
+                "duration_ms": 700,
+                "delay_ms": 80
+            },
+            {
+                "target": "product_visual",
+                "from": {
+                    "opacity": 0,
+                    "transform": "translate(-50%, 30px) scale(0.96)"
+                },
+                "to": {
+                    "opacity": 1,
+                    "transform": "translate(-50%, 0) scale(1)"
+                },
+                "duration_ms": 750,
+                "delay_ms": 180
+            },
+            {
+                "target": "flavor_content",
+                "from": {
+                    "opacity": 0,
+                    "transform": "translateY(18px)"
+                },
+                "to": {
+                    "opacity": 1,
+                    "transform": "translateY(0)"
+                },
+                "duration_ms": 550,
+                "delay_ms": 330
+            },
+            {
+                "target": "volume_selector",
+                "from": {
+                    "opacity": 0,
+                    "transform": "translateX(14px)"
+                },
+                "to": {
+                    "opacity": 1,
+                    "transform": "translateX(0)"
+                },
+                "duration_ms": 450,
+                "delay_ms": 430
+            }
+        ],
+        "easing": {
+            "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "quick": "ease-out"
+        },
+        "reduced_motion": {
+            "disable": [
+                "continuous floating",
+                "large translate transitions",
+                "parallax"
+            ],
+            "retain": [
+                "short opacity changes"
+            ]
+        }
+    },
+    "responsive_behavior": {
+        "desktop_large_min_1440": {
+            "layout": "preserve reference composition",
+            "product_width": "clamp(280px, 15.9vw, 340px)",
+            "giant_word_font_size": "clamp(230px, 15.73vw, 320px)",
+            "header_navigation": "visible",
+            "volume_selector": "vertical on right"
+        },
+        "desktop_1024_to_1439": {
+            "product_width": "clamp(235px, 17vw, 285px)",
+            "giant_word_font_size": "clamp(170px, 15.5vw, 225px)",
+            "flavor_content_width": "360px",
+            "header_nav_gap": "clamp(28px, 4vw, 58px)",
+            "volume_circle_size_px": 62,
+            "scroll_circle_size_px": 88
+        },
+        "tablet_768_to_1023": {
+            "header": {
+                "grid_template_columns": "1fr auto",
+                "primary_navigation": "hidden or placed in overlay menu",
+                "menu_button": "visible"
+            },
+            "giant_word": {
+                "font_size": "clamp(126px, 18vw, 175px)",
+                "top": "34%"
+            },
+            "product": {
+                "top": "18%",
+                "height": "58%",
+                "max_width": "260px"
+            },
+            "flavor_content": {
+                "left": "32px",
+                "bottom": "42px",
+                "width": "330px"
+            },
+            "volume_selector": {
+                "right": "28px",
+                "top": "34%"
+            },
+            "scroll_control": "hide to prevent collision",
+            "carousel_controls": {
+                "bottom": "30px"
+            }
+        },
+        "mobile_max_767": {
+            "layout_strategy": "recompose vertically instead of scaling the entire desktop composition",
+            "root": {
+                "min_height": "100svh",
+                "overflow_y": "auto",
+                "overflow_x": "hidden",
+                "padding": "20px 20px 28px"
+            },
+            "header": {
+                "position": "relative",
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "brand_font_size_px": 23,
+                "primary_navigation": "hidden",
+                "actions_gap_px": 12
+            },
+            "giant_word": {
+                "position": "absolute",
+                "top": "30%",
+                "left": "-4%",
+                "font_size": "clamp(92px, 27vw, 142px)",
+                "letter_spacing": "-0.09em",
+                "opacity": 0.92
+            },
+            "product": {
+                "position": "relative",
+                "left": "50%",
+                "top": "auto",
+                "margin_top": "56px",
+                "width": "min(56vw, 250px)",
+                "height": "48vh",
+                "min_height": "390px",
+                "max_height": "560px"
+            },
+            "flavor_content": {
+                "position": "relative",
+                "left": "auto",
+                "bottom": "auto",
+                "width": "100%",
+                "margin_top": "-10px"
+            },
+            "flavor_title_font_size": "clamp(32px, 9vw, 42px)",
+            "description_font_size_px": 15,
+            "volume_selector": {
+                "position": "relative",
+                "right": "auto",
+                "top": "auto",
+                "flex_direction": "row",
+                "justify_content": "center",
+                "margin_top": "22px",
+                "circle_size_px": 56
+            },
+            "carousel_controls": {
+                "position": "relative",
+                "left": "auto",
+                "bottom": "auto",
+                "transform": "none",
+                "justify_content": "center",
+                "margin_top": "22px"
+            },
+            "scroll_control": "hidden",
+            "button": {
+                "width": "132px",
+                "height": "48px"
+            }
+        },
+        "very_short_viewport_max_height_760": {
+            "product_height": "62vh",
+            "product_top": "15%",
+            "flavor_content_bottom": "42px",
+            "description_max_lines": 2,
+            "scroll_control": "hidden",
+            "carousel_bottom": "20px"
+        }
+    },
+    "recommended_dom_tree": {
+        "tag": "main",
+        "class": "hero",
+        "children": [
+            {
+                "tag": "header",
+                "class": "hero__header",
+                "children": [
+                    {
+                        "tag": "a",
+                        "class": "hero__brand",
+                        "content": "Monster"
+                    },
+                    {
+                        "tag": "nav",
+                        "class": "hero__nav"
+                    },
+                    {
+                        "tag": "div",
+                        "class": "hero__actions"
+                    }
+                ]
+            },
+            {
+                "tag": "div",
+                "class": "hero__word",
+                "attributes": {
+                    "aria-hidden": "true"
+                },
+                "content": "MONSTER"
+            },
+            {
+                "tag": "section",
+                "class": "hero__copy"
+            },
+            {
+                "tag": "figure",
+                "class": "hero__product"
+            },
+            {
+                "tag": "div",
+                "class": "hero__sizes",
+                "attributes": {
+                    "role": "radiogroup"
+                }
+            },
+            {
+                "tag": "div",
+                "class": "hero__carousel-controls"
+            },
+            {
+                "tag": "a",
+                "class": "hero__scroll"
+            }
+        ]
+    },
+    "css_blueprint": {
+        "custom_properties": {
+            "--hero-bg-edge": "#A9CC5F",
+            "--hero-bg-mid": "#B5D666",
+            "--hero-bg-center": "#C0DD6E",
+            "--hero-white": "#FFFFFF",
+            "--hero-black": "#080905",
+            "--hero-olive": "#687F41",
+            "--hero-red": "#FF0101",
+            "--hero-page-x": "clamp(28px, 4.4vw, 84px)",
+            "--hero-font-body": "\"Poppins\", \"Avenir Next\", Arial, sans-serif",
+            "--hero-font-display": "\"League Spartan\", \"Montserrat\", Arial Black, sans-serif",
+            "--hero-transition": "180ms ease"
+        },
+        "critical_rules": [
+            ".hero { position: relative; width: 100vw; height: 100svh; min-height: 720px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 58% 80% at 50% 53%, var(--hero-bg-center) 0%, var(--hero-bg-mid) 46%, var(--hero-bg-edge) 100%); }",
+            ".hero__word { position: absolute; z-index: 10; left: var(--hero-page-x); top: 30.3%; margin: 0; font-family: var(--hero-font-display); font-size: clamp(150px, 15.73vw, 302px); font-weight: 900; line-height: .78; letter-spacing: -.075em; white-space: nowrap; color: transparent; background: linear-gradient(90deg, #080905 0%, #272A16 24%, #65703C 43%, #EAF0D8 61%, #FFFFFF 100%); -webkit-background-clip: text; background-clip: text; pointer-events: none; user-select: none; }",
+            ".hero__product { position: absolute; z-index: 30; left: 50%; top: 14.6%; transform: translateX(-50%); width: clamp(230px, 15.9vw, 305px); height: 71.3%; margin: 0; }",
+            ".hero__product img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 16px rgba(55,72,24,.20)); }",
+            ".hero__copy { position: absolute; z-index: 20; left: var(--hero-page-x); bottom: clamp(70px, 9.8vh, 106px); width: min(458px, 36vw); color: #fff; }",
+            ".hero__sizes { position: absolute; z-index: 45; right: clamp(38px, 3.5vw, 67px); top: 31.6%; display: flex; flex-direction: column; gap: 16px; }",
+            ".hero__carousel-controls { position: absolute; z-index: 45; left: 50%; bottom: 42px; transform: translateX(-50%); display: flex; gap: 14px; }",
+            ".hero__scroll { position: absolute; z-index: 45; right: 49px; bottom: 20px; width: 107px; height: 107px; border: 1.5px solid rgba(255,255,255,.95); border-radius: 50%; display: grid; place-items: center; color: #fff; text-decoration: none; }"
+        ]
+    },
+    "react_component_contract": {
+        "component_name": "MonsterProductHero",
+        "props": {
+            "products": {
+                "type": "ProductSlide[]",
+                "required": true
+            },
+            "initialProductIndex": {
+                "type": "number",
+                "default": 0
+            },
+            "initialVolumeMl": {
+                "type": "number",
+                "default": 500
+            },
+            "cartCount": {
+                "type": "number",
+                "default": 2
+            },
+            "onAccountClick": {
+                "type": "() => void",
+                "required": false
+            },
+            "onCartClick": {
+                "type": "() => void",
+                "required": false
+            }
+        },
+        "types": {
+            "ProductSlide": {
+                "id": "string",
+                "brand": "string",
+                "flavorTitle": "string",
+                "description": "string",
+                "imageSrc": "string",
+                "imageAlt": "string",
+                "background": "string",
+                "sizesMl": "number[]",
+                "defaultSizeMl": "number",
+                "detailsHref": "string"
+            }
+        },
+        "example_data": {
+            "id": "monster-zero-sugar-lime",
+            "brand": "Monster",
+            "flavorTitle": "Cheeky lime",
+            "description": "Discover a world of vibrant flavors with our premium juice selection. At Fresh & Juicy, we believe in the power of nature's finest ingredients to bring you",
+            "imageSrc": "/assets/monster-zero-sugar-lime.webp",
+            "imageAlt": "Black Monster Energy Zero Sugar can with lime-green graphics",
+            "background": "radial-gradient(ellipse 58% 80% at 50% 53%, #C0DD6E 0%, #B5D666 46%, #A9CC5F 100%)",
+            "sizesMl": [
+                500,
+                100,
+                125
+            ],
+            "defaultSizeMl": 500,
+            "detailsHref": "/products/monster-zero-sugar-lime"
+        }
+    },
+    "accessibility": {
+        "requirements": [
+            "Use a real h1 for Cheeky lime.",
+            "Mark the decorative giant MONSTER word with aria-hidden=true.",
+            "Provide descriptive alt text for the product image.",
+            "Give every icon-only button an aria-label.",
+            "Implement the volume selector as radio buttons or a radiogroup.",
+            "Keep keyboard focus clearly visible.",
+            "Ensure the white body copy maintains sufficient contrast against the green background; increase opacity on smaller text if necessary.",
+            "Respect prefers-reduced-motion.",
+            "Keep interactive targets at least 44 by 44 CSS pixels.",
+            "Do not rely only on color to communicate the selected volume; use aria-checked and a visible focus state."
+        ],
+        "suggested_aria": {
+            "account": "Open account",
+            "cart": "Open shopping bag, 2 items",
+            "previous": "Previous product",
+            "next": "Next product",
+            "volume_group": "Select can volume",
+            "scroll": "Scroll to next section"
+        }
+    },
+    "performance": {
+        "image_recommendations": [
+            "Use AVIF with WebP fallback for the can.",
+            "Provide width and height attributes to prevent layout shift.",
+            "Preload the first hero product image.",
+            "Lazy-load subsequent carousel product images.",
+            "Keep SVG icons inline or sprite-based.",
+            "Avoid applying blur filters to large full-screen layers.",
+            "Animate transform and opacity instead of top, left, width or height."
+        ],
+        "largest_contentful_paint_candidate": "central product image",
+        "recommended_product_asset_budget_kb": {
+            "avif": 220,
+            "webp": 350
+        }
+    },
+    "visual_quality_assurance": {
+        "desktop_1920x1080_checks": [
+            "Product center must remain within 6 px of x=960.",
+            "Product top should be approximately y=158 and bottom approximately y=928.",
+            "Giant word top should be approximately y=328.",
+            "Giant word must remain behind the can.",
+            "Header brand begins near x=96 and y=48.",
+            "Flavor content begins near x=83 and y=731.",
+            "Active 500 ML circle is white; inactive circles are olive.",
+            "Carousel arrows are centered near x=960 and y=1010.",
+            "Scroll circle stays near the bottom-right edge without clipping.",
+            "No horizontal scrollbar should be visible."
+        ],
+        "tolerance": {
+            "position_px": 8,
+            "size_percent": 3,
+            "color_delta_e_approx": 5
+        },
+        "screenshot_test_viewports": [
+            "1920x1080",
+            "1440x900",
+            "1366x768",
+            "1024x768",
+            "768x1024",
+            "390x844"
+        ]
+    },
+    "uncertainties_and_recommendations": [
+        {
+            "item": "exact display font",
+            "confidence": "medium-low",
+            "recommendation": "Use League Spartan ExtraBold or Montserrat Black, then visually adjust letter-spacing and font-size."
+        },
+        {
+            "item": "original product PNG",
+            "confidence": "not available from screenshot alone",
+            "recommendation": "Use a high-resolution transparent source asset; screenshot extraction will have lower edge quality."
+        },
+        {
+            "item": "exact hidden letter S geometry",
+            "confidence": "low",
+            "recommendation": "Render the full word as a single text node and let the product naturally mask the center."
+        },
+        {
+            "item": "exact animation behavior",
+            "confidence": "inferred",
+            "recommendation": "Keep motion subtle so the static composition remains dominant."
+        }
+    ]
+}

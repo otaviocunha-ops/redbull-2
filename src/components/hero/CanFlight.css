@@ -41,6 +41,6 @@
 }
 
 .can-flight[data-docked='true'] {
-	/* Acima do título do sabor; abaixo de UI futura */
-	z-index: 6;
+	/* Abaixo da máscara do card (can-mask-container z6) para ser mascarada no fundo */
+	z-index: 5;
 }

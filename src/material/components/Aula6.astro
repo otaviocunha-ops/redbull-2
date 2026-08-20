@@ -1,0 +1,54 @@
+---
+import CodeBlock from './CodeBlock.astro';
+import hyperspeedPrompt from '../data/hyperspeed-prompt.md?raw';
+---
+
+<section class="lesson">
+  <div class="lesson__container">
+    <header class="lesson__head">
+      <span class="lesson__badge">Materiais · Aula 6</span>
+      <h1 class="lesson__title">Componente Hyperspeed</h1>
+      <p class="lesson__intro">Integração do fundo animado de "hyperspeed" na última dobra do site.</p>
+    </header>
+
+    <ol class="lesson__steps">
+      <li class="step-card">
+        <span class="step-card__number">01</span>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Componente</h3>
+          <p class="step-card__desc">Site onde está o componente.</p>
+          <a
+            class="step-card__link"
+            href="https://reactbits.dev/backgrounds/hyperspeed"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            reactbits.dev/backgrounds/hyperspeed
+            <iconify-icon icon="solar:arrow-right-up-linear" width="18" height="18"></iconify-icon>
+          </a>
+        </div>
+      </li>
+
+      <li class="step-card">
+        <span class="step-card__number">02</span>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Prompt de integração</h3>
+          <p class="step-card__desc">Prompt completo usado para integrar o componente &lt;Hyperspeed /&gt;.</p>
+          <div class="step-card__commands">
+            <CodeBlock label="Prompt:" multiline command={hyperspeedPrompt} />
+          </div>
+          <a class="step-card__link step-card__link--download" href="/downloads/hyperspeed-prompt.md" download="hyperspeed-prompt.md">
+            Baixar prompt (.md)
+            <iconify-icon icon="solar:download-minimalistic-linear" width="18" height="18"></iconify-icon>
+          </a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .step-card__link--download {
+    margin-top: 1rem;
+  }
+</style>

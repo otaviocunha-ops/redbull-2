@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# large local-only assets (exceed GitHub's 100MB limit)
+public/downloads/redbull-site.zip
